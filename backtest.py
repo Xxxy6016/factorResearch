@@ -1,5 +1,3 @@
-"""周频因子评价与多因子回测。依赖 NumPy、pandas 和 Pillow。"""
-
 import argparse
 from pathlib import Path
 
@@ -180,8 +178,8 @@ def series_stats(returns, years):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=defaults(["Tushare数据", "Tushare- data"]))
+    parser = argparse.ArgumentParser(description="周频因子评价与多因子回测。")
+    parser.add_argument("--data-dir", type=Path, default=defaults(["Tushare-data", "Tushare数据", "Tushare- data"]))
     parser.add_argument("--factors", type=Path, default=defaults(["weekly_factors.csv"]))
     parser.add_argument("--output", type=Path, default=HERE / "results")
     args = parser.parse_args()

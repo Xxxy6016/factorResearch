@@ -1,5 +1,3 @@
-"""绘制供论文引用的三张静态图。"""
-
 from pathlib import Path
 
 import numpy as np

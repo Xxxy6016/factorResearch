@@ -1,15 +1,3 @@
-"""从本地 Tushare 日线计算《基于隔夜相关性的因子研究》的周频因子。
-
-课程设定：默认用 60 个交易日的 Pearson 相关系数，也可用 --window 21。
-参加相关性计算的股票在信号日满足股票池筛选，且整个窗口的收益完整、
-有波动。涨跌停筛选按信号日收盘价判断。每个子因子先在当期截面做
-3 倍 MAD 去极值（以 1.4826 缩放 MAD）和 Z-Score，再以等权合成。
-CSV 保存两个原始子因子及合成值。收益标签与实际调仓由后续回测计算。
-
-运行：python3 weekly_factors.py
-依赖：NumPy（当前 Python 缺少时运行 python3 -m pip install numpy）
-"""
-
 import argparse
 import csv
 import gzip
@@ -222,9 +210,8 @@ def export_weeks(data_dir, start, end, window, output):
 
 def main():
     parser = argparse.ArgumentParser(description="计算并导出全 A 股周频隔夜相关性因子")
-    default_data = HERE / "Tushare数据"
-    if not default_data.is_dir():
-        default_data = HERE.parent / "Tushare- data"
+    data_locations = (HERE / "Tushare-data", HERE / "Tushare数据", HERE.parent / "Tushare- data")
+    default_data = next((folder for folder in data_locations if folder.is_dir()), data_locations[0])
     parser.add_argument("--data-dir", type=Path, default=default_data)
     parser.add_argument("--start", type=parse_date, default="20230101")
     parser.add_argument("--end", type=parse_date, default="20251231")
